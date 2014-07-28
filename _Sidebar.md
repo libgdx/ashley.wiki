@@ -1,5 +1,6 @@
 #Table of contents
 
+* **[[Home]]**
 * **[[About Entity Systems]]**
   * [[Inheritance model]]
   * [[Component based Entity Systems]]
