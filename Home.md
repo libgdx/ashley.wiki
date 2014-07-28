@@ -15,4 +15,4 @@
   * [[Pooling]]
 * **Demos**
   * [[Super Jumper]]
-* **[[Performance comparison]]**
+* **[[Performance comparison with other ECS frameworks]]**
