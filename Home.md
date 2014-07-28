@@ -4,7 +4,7 @@
   * [[Inheritance model]]
   * [[Component based Entity Systems]]
 * **Ashley manual**
-  * [[Adding Ashley to your project]]
+  * [[Getting started with Ashley]]
   * [[Framework overview]]
   * [[Family]]
   * [[Engine]]
