@@ -1,18 +1,13 @@
-# Table of contents
+A tiny entity framework written in Java. It is inspired by frameworks like
+[Ash](http://www.ashframework.org/) (hence the name) and
+[Artemis](http://gamadu.com/artemis/). Ashley tries to be a high-performance
+entity framework  without the use of black-magic and thus making the API easy
+and transparent to use.
 
-* **[[About Entity Systems]]**
-  * [[Inheritance model]]
-  * [[Component based Entity Systems]]
-* **Ashley manual**
-  * [[Getting started with Ashley]]
-  * [[Framework overview]]
-  * [[Family]]
-  * [[Engine]]
-  * [[Component]]
-  * [[Entity]]
-  * [[EntityListener]]
-  * [[EntitySystem]]
-  * [[Pooling]]
-* **Demos**
-  * [[Super Jumper]]
-* **[[Performance comparison with other ECS frameworks]]**
+Ashley is compatible with Java 6 and [GWT](http://www.gwtproject.org/), which means you can also target the browser.
+
+Thanks to is [Apache 2.0](https://github.com/libgdx/ashley/blob/master/LICENSE) license, users have the freedom to use it, modify it and redistribute as they please. Commercial purposes are perfectly allowed.
+
+Rest assured, we're continuously testing Ashley with Jenkins and JUnit.
+
+[![Build Status](http://144.76.220.132:8080/job/ashley/badge/icon)](http://144.76.220.132:8080/job/ashley/)
