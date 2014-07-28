@@ -12,7 +12,7 @@ Throughout this wiki, we will cover the entirety of Ashley, the fundamentals of 
 
 This is a manual, for a comprehensive API reference, check the [official javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
 
-## Some technicalities
+## Technical considerations
 
 Ashley is compatible with Java 6 and [GWT](http://www.gwtproject.org/), which means you can also target the browser.
 
