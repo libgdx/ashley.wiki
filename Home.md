@@ -16,7 +16,7 @@ This is a manual, for a comprehensive API reference, check the [official javadoc
 
 Ashley is compatible with Java 6 and [GWT](http://www.gwtproject.org/), which means you can also target the browser.
 
-Thanks to is [Apache 2.0](https://github.com/libgdx/ashley/blob/master/LICENSE) license, users have the freedom to use it, modify it and redistribute as they please. Commercial purposes are perfectly allowed.
+Thanks to its [Apache 2.0](https://github.com/libgdx/ashley/blob/master/LICENSE) license, users have the freedom to use it, modify it and redistribute as they please. Commercial purposes are perfectly allowed.
 
 Rest assured, we're continuously testing Ashley with Jenkins and JUnit.
 
