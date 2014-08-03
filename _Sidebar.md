@@ -7,13 +7,8 @@
 * **Ashley manual**
   * [[Getting started with Ashley]]
   * [[Framework overview]]
-  * [[Family]]
-  * [[Engine]]
-  * [[Component]]
-  * [[Entity]]
-  * [[EntityListener]]
-  * [[EntitySystem]]
-  * [[Pooling]]
+  * [[How to use Ashley]]
+  * [[Efficient Entity Systems with pooling]]
 * **Demos**
   * [[Super Jumper]]
 * **[[Performance comparison with other ECS frameworks]]**
