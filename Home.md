@@ -1,3 +1,5 @@
+![](http://i.imgur.com/w8oAC73.png?1)
+
 ## What is Ashley?
 
 A tiny entity framework written in Java. It is inspired by frameworks like
