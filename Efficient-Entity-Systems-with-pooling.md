@@ -1,0 +1,53 @@
+In games where entities are constantly created and destroyed the [garbage collector](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html) might become a problem. Imagine a space shooter where ships are firing projectiles at very high rates and explosions come and go rather fast. There is no way a phone can run such scenario without the occasional and unacceptable GC stall.
+
+Luckily enough, Ashley has been designed with both ease of use and performance in mind. It features a very convenient [pooling system](http://en.wikipedia.org/wiki/Object_pool_pattern) which will solve this problem without too much hassle.
+
+### PooledEngine
+
+First of all, you have to use the [`PooledEngine`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/PooledEngine.html) class instead of the regular `Engine` one. This class adds both entity and component pooling.
+
+The `PooledEntity` constructor is the right place to pass in our pools configuration.
+
+```java
+PooledEngine engine = new PooledEngine(entityPoolInitialSize,
+									   entityPoolMaxSize,
+									   componentPoolInitialSize,
+									   componentPoolMaxSize);
+```
+
+Each component class will have a dedicated pool with the specified configuration.
+
+### Pooled entities
+
+Instead of instantiating entity objects manually, we now have to do so through our`PooledEngine`.
+
+```java
+Entity entity = engine.createEntity();
+```
+
+### Pooled components
+
+Your components now need to extends the `Component` class, implement the `Poolable` interface and have a default constructor. This allows them to reset their state after they have been used.
+
+```java
+public class PositionComponent extends Component implements Poolable {
+	public float x = 0.0f;
+	public float y = 0.0f;
+	
+	@Override
+	public void reset() {
+		x = 0.0f;
+		y = 0.0f;
+	}
+}
+```
+
+Component instances are also obtained from the engine.
+
+```java
+PositionComponent position = engine.createComponent(PositionComponent.class);
+```
+
+Components will automatically be returned to their pools once they are removed from their entity. Similarly, entities are returned to the entity pool once they have been removed from the engine.
+
+Magic! Now the garbage collector will not bother you at all.
