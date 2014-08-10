@@ -1,5 +1,7 @@
 One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step.
 
+First, make sure you understand what an [[Entity System|About Entity Systems]] is.
+
 ### Engine
 
 The [`Engine`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Engine.html) class is the center of the framework. Typically, you would have only one instance per application.
@@ -99,9 +101,30 @@ PositionComponent position = pm.get(entity);
 VelocityComponent velocity = vm .get(entity);
 ```
 
+### Families
+
+
+
 ### Entity Systems
 
+So far, we have only defined data for our entities using components. We need to place entity processing logic somewhere and that is inside [`EntitySystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntitySystem.html) derived classes.
 
+These are the methods you can override.
+
+```java
+public abstract class EntitySystem {
+	public EntitySystem();
+	public EntitySystem(int priority);
+	public void addedToEngine(Engine engine);
+	public void removedFromEngine(Engine engine);
+	public void update(float deltaTime);
+    public boolean checkProcessing();
+}
+```
+
+Entity Systems process entities that have a specific set of components, that is, a [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) of components.
+
+The `Engine` has a collection of `EntitySystem` objects that get updated every frame in priority order.
 
 ### Entity events
 
