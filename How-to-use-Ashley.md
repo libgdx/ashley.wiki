@@ -225,6 +225,31 @@ If the `EntitySystem.checkProcessing()` method returns `false`, the engine will 
 
 ### Entity events
 
+By implementing the [`EntityListener`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntityListener.html) interface you can easily be notified of entity related events.
 
+```java
+public interface EntityListener {
+	public void entityAdded(Entity entity);
+	public void entityRemoved(Entity entity);
+}
+```
+
+Intuitively, you need to register your listener with the engine.
+
+```java
+engine.addEntityListener(listener);
+```
+
+You can also remove a listener from the engine.
+
+```java
+engine.removeEntityListener(listener);
+```
 
 ### Updating the engine
+
+Everything is in place to start ticking the engine. You should be calling `Engine.update()` once per frame with the elapsed time since the last frame. This will trigger an update on all the systems according to their priority order and thus, our game logic will work its magic.
+
+```java
+engine.update(deltaTime);
+```
