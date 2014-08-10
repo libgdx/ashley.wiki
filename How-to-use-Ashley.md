@@ -1,4 +1,4 @@
-One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step.
+One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
 
 First, make sure you understand what an [[Entity System|About Entity Systems]] is.
 
@@ -87,7 +87,7 @@ for (int i = 0; int < components.size(); ++i) {
 }
 ```
 
-### ComponentMapper
+### Retrieving components with ComponentMapper
 
 The [`ComponentMapper`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/ComponentMapper.html) class offers lightning fast component retrieval from entities. You should have one instance per component class you need access to. Conveniently, you can use the same instance to access the same component type for different entities.
 
@@ -101,15 +101,37 @@ PositionComponent position = pm.get(entity);
 VelocityComponent velocity = vm .get(entity);
 ```
 
-### Families
+### Entity families
 
+Entities with the same set of components can be grouped in [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
 
+```java
+Family family = Family.getFor(PositionComponent.class, VelocityComponent.class);
+```
+
+A higher level of granularity can be achieved when it comes to grouping entities in families. You can specify:
+
+* A set of components the entity must have.
+* A set of components of which the entity must have at least one.
+* A set of components the entity cannot have.
+
+Imagine we want to group all entities that should be rendered. It certainly must have a position and either a texture or a particle system. Additionally, we need to make sure it is not invisible. These constraints can easily be represented the following way.
+
+```java
+Family family = Family.getFor(ComponentType.getBitsFor(PositionComponent.class),
+							  ComponentType.getBitsFor(TextureComponent.class, ParticleComponent.class),
+							  ComponentType.getBitsFor(InvisibleComponent.class));
+```
+
+The `Engine` has the capability of providing the full collection of entities that match a specific family.
+
+```java
+ImmutableArray<Entity> entities = engine.getEntitiesFor(family);
+```
 
 ### Entity Systems
 
-So far, we have only defined data for our entities using components. We need to place entity processing logic somewhere and that is inside [`EntitySystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntitySystem.html) derived classes.
-
-These are the methods you can override.
+[`EntitySystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntitySystem.html) derived classes contain the logic that process our game entities. These are the methods you can override.
 
 ```java
 public abstract class EntitySystem {
@@ -122,9 +144,75 @@ public abstract class EntitySystem {
 }
 ```
 
-Entity Systems process entities that have a specific set of components, that is, a [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) of components.
+For instance, let us say we want to change our entities' position according to their velocity. We can create a `MovementSystem` that takes care of it.
 
-The `Engine` has a collection of `EntitySystem` objects that get updated every frame in priority order.
+```java
+public class MovementSystem extends EntitySystem {
+	private Immutable<Array> entities;
+
+	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
+	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
+
+	public MovementSystem() {}
+
+	public void addedToEngine(Engine engine) {
+		entities = engine.getEntitiesFor(Family.getFor(PositionComponent.class, VelocityComponent.class));
+	}
+	
+	public void update(float deltaTime) {
+		for (int i = 0; i < entities.size(); ++i) {
+			Entity entity = entities.get(i);
+			PositionComponent position = pm.get(entity);
+			VelocityComponent velocity = vm.get(entity);
+			
+			position.x += velocity.x * deltaTime;
+			position.y += velocity.y * deltaTime;
+		}
+	}
+}
+```
+
+Most of the time, you will only need to iterate over a family of entities. In that case you can just extend the `IteratingSystem` class and override its `processEntity()` method instead.
+
+```java
+public class MovementSystem extends IteratingSystem {
+	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
+	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
+
+	public MovementSystem() {
+		super(Family.getFor(PositionComponent.class, VelocityComponent.class))
+	}
+
+	public void processEntity(Entity entity, float deltaTime) {
+		PositionComponent position = pm.get(entity);
+		VelocityComponent velocity = vm.get(entity);
+		
+		position.x += velocity.x * deltaTime;
+		position.y += velocity.y * deltaTime;
+	}
+}
+```
+
+`Engine` will update all the registered entity systems every frame according to their priority order. The lower the priority level, the sooner the system will be updated. Keep in mind that you cannot change the priority of the system once its been added to the engine. Do the following to register a system with the engine.
+
+```java
+MovementSystem movementSystem = new MovementSystem();
+engine.addSystem(movementSystem);
+```
+
+Anytime you want, you can unregister a system from the engine.
+
+```java
+engine.removeSystem(movementSystem);
+```
+
+A system can be retrieved from an engine reference by its class.
+
+```java
+MovementSystem movementSystem = engine.getSystem(MovementSystem.class);
+```
+
+If the `EntitySystem.checkProcessing()` method returns `false`, the engine will not call its `update()` method. So, if what you need is to temporarily pause a system, you do not really need to keep registering and unregistering it.
 
 ### Entity events
 
