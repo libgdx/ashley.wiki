@@ -1,3 +1,12 @@
+1. [Engine](#engine)
+2. [Entities](#engines)
+3. [Components](#components)
+4. [Retrieving components with ComponentMapper](#retrieving-components-with-componentmapper)
+5. [Entity families](#entity-families)
+6. [Entity Systems](#entity-systems)
+7. [Entity Events](#entity-events)
+8. [Updating the engine](#updating-the-engine)
+
 One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
 
 First, make sure you understand what an [[Entity System|About Entity Systems]] is.
@@ -12,7 +21,7 @@ Engine engine = new Engine();
 
 You will learn more about the operations you can do with `Engine` throughout this article.
 
-### Entity
+### Entities
 
 In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components grouped under a unique identifier.
 
@@ -33,7 +42,7 @@ Removing entities from the engine is rather simple.
 engine.removeEntity(entity);
 ```
 
-### Component
+### Components
 
 [Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to extend the Component abstract class.
 
