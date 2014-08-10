@@ -24,7 +24,7 @@ Then you need to add the Ashley dependency.
 	<dependency>
 		<groupId>com.badlogicgames.ashley</groupId>
 		<artifactId>ashley</artifactId>
-		<version>1.0.1</version>
+		<version>1.1.0</version>
 	</dependency>
 
 ### Gradle
@@ -39,7 +39,7 @@ Add the Maven repositories to your `gradle.build` file.
 Add the dependency to the `dependencies` element.
 
     dependencies {
-        compile "com.badlogicgames.ashley:ashley:1.0.1"
+        compile "com.badlogicgames.ashley:ashley:1.1.0"
     }
 
 ## Working from sources
@@ -63,18 +63,18 @@ On the other hand, if you already have a Libgdx project and want to use Ashley y
 
 	project(":core") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.0.1"
+			compile "com.badlogicgames.ashley:ashley:1.1.0"
 		}
 	}
 
 	project(":android") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.0.1"
+			compile "com.badlogicgames.ashley:ashley:1.1.0"
 		}
 	}
 
 	project(":html") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.0.1:sources"
+			compile "com.badlogicgames.ashley:ashley:1.1.0:sources"
 		}
 	}
