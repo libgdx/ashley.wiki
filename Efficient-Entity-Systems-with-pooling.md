@@ -25,6 +25,8 @@ Instead of instantiating entity objects manually, we now have to do so through o
 Entity entity = engine.createEntity();
 ```
 
+Calling `Engine.removeEntity()` puts the entity back into the pool.
+
 ### Pooled components
 
 Your components now need to extends the `Component` class, implement the `Poolable` interface and have a default constructor. This allows them to reset their state after they have been used.
