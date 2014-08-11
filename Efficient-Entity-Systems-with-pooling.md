@@ -6,7 +6,7 @@ Luckily enough, Ashley has been designed with both ease of use and performance i
 
 First of all, you have to use the [`PooledEngine`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/PooledEngine.html) class instead of the regular `Engine` one. This class adds both entity and component pooling.
 
-The `PooledEntity` constructor is the right place to pass in our pools configuration.
+The `PooledEngine` constructor is the right place to pass in our pools configuration.
 
 ```java
 PooledEngine engine = new PooledEngine(entityPoolInitialSize,
