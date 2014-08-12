@@ -157,7 +157,7 @@ For instance, let us say we want to change our entities' position according to t
 
 ```java
 public class MovementSystem extends EntitySystem {
-	private Immutable<Array> entities;
+	private ImmutableArray<Component> entities;
 
 	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
 	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
