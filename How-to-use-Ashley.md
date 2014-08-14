@@ -60,11 +60,11 @@ public class VelocityComponent extends Component {
 }
 ```
 
-The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
+The collection of components an entity has will determine its behavior. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
 
 ```java
 entity.add(new PositionComponent());
-entity.add(new MovementComponent());
+entity.add(new VelocityComponent());
 ```
 
 You can remove components from entities any time.
@@ -74,7 +74,7 @@ entity.remove(PositionComponent.class);
 entity.removeAll();
 ```
 
-In order to retrieve specific components from an entity, you need to use a `ComponentMapper` object. Nevertheless, you can still get them all at once by doing.
+In order to retrieve specific components from an entity, you need to use a `ComponentMapper` object. Nevertheless, you can still get them all at once by doing:
 
 ```java
 ImmutableArray<Component> components = entity.getComponents();
@@ -86,12 +86,11 @@ The [`ImmutableArray`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/
 ImmutableArray<Component> components = entity.getComponents();
 ```
 
-Here is an example of how you can iterate over an `ImmutableArray<Component`>.
+Here is an example of how you can iterate over an `ImmutableArray<Component>`.
 
 ```java
 for (int i = 0; int < components.size(); ++i) {
 	Component c = components.get(i);
-	
 	...
 }
 ```
@@ -107,7 +106,7 @@ ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent
 ...
 
 PositionComponent position = pm.get(entity);
-VelocityComponent velocity = vm .get(entity);
+VelocityComponent velocity = vm.get(entity);
 ```
 
 ### Entity families
@@ -149,7 +148,7 @@ public abstract class EntitySystem {
 	public void addedToEngine(Engine engine);
 	public void removedFromEngine(Engine engine);
 	public void update(float deltaTime);
-    public boolean checkProcessing();
+	public boolean checkProcessing();
 }
 ```
 
