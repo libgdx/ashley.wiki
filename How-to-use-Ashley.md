@@ -74,17 +74,22 @@ entity.remove(PositionComponent.class);
 entity.removeAll();
 ```
 
-In order to retrieve specific components from an entity, you need to use a `ComponentMapper` object. Nevertheless, you can still get them all at once by doing:
+Retrieving components can be done as follows.
+
+```java
+PositionComponent position = entity.getComponent(PositionComponent.class);
+VelocityComponent velocity = entity.getComponent(VelocityComponent.class);
+```
+
+However, this runs in `O(logn)`. For awesome and fast `O(1)` component retrieval you should be using [`ComponentMapper`](#retrieving-components-with-componentmapper).
+
+You can get them all at once by doing this.
 
 ```java
 ImmutableArray<Component> components = entity.getComponents();
 ```
 
 The [`ImmutableArray`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/utils/ImmutableArray.html) class lets you access the contents of the underlying array but it disallows any modifications to the actual array. You can iterate over the components and even modify them. However, it is impossible to remove or add new components this way.
-
-```java
-ImmutableArray<Component> components = entity.getComponents();
-```
 
 Here is an example of how you can iterate over an `ImmutableArray<Component>`.
 
