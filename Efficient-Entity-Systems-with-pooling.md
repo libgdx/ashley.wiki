@@ -52,4 +52,14 @@ PositionComponent position = engine.createComponent(PositionComponent.class);
 
 Components will automatically be returned to their pools once they are removed from their entity. Similarly, entities are returned to the entity pool once they have been removed from the engine.
 
+### Cleaning up
+
+It is possible to remove all unused components and entities from their pools whenever you want to.
+
+```java
+pooledEngine.clearPools();
+```
+
+This will most likely result in a considerable amount of garbage for the collector to deal with. However, it might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities and components from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
+
 Magic! Now the garbage collector will not bother you at all.
