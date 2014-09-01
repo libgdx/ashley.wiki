@@ -57,7 +57,7 @@ Components will automatically be returned to their pools once they are removed f
 It is possible to remove all unused components and entities from their pools whenever you want to.
 
 ```java
-pooledEngine.clearPools();
+engine.clearPools();
 ```
 
 This will most likely result in a considerable amount of garbage for the collector to deal with. However, it might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities and components from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
