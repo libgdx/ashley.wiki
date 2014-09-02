@@ -10,7 +10,7 @@ Ashley is available in Maven. The easiest way of going about this is to add the 
 ### Maven
 
 First, you need to add the desired repository to your `pom.xml` file. Change the URL depending on whether you want releases or snapshots.
-
+```xml
 	<repositories>
 		<repository>
 			<id>sonatype</id>
@@ -18,30 +18,30 @@ First, you need to add the desired repository to your `pom.xml` file. Change the
 			<url>https://oss.sonatype.org/content/repositories/releases</url>
 		</repository>
 	</repositories>
-
+```
 Then you need to add the Ashley dependency.
-
+```xml
 	<dependency>
 		<groupId>com.badlogicgames.ashley</groupId>
 		<artifactId>ashley</artifactId>
 		<version>1.1.0</version>
 	</dependency>
-
+```
 ### Gradle
 
 Add the Maven repositories to your `gradle.build` file.
-
+```groovy
     repositories {
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
         maven { url "https://oss.sonatype.org/content/repositories/releases/" }
     }
-
+```
 Add the dependency to the `dependencies` element.
-
+```groovy
     dependencies {
         compile "com.badlogicgames.ashley:ashley:1.1.0"
     }
-
+```
 ## Working from sources
 
 If you want the most bleeding edge version of Ashley or prefer to make your own modifications, working from sources might be the best option. Follow these steps.
@@ -60,7 +60,7 @@ If you are creating a new Libgdx project from scratch, use the [gdx-setup](git@g
 ![](http://i.imgur.com/Dp3bb9P.png)
 
 On the other hand, if you already have a Libgdx project and want to use Ashley you need to add the appropriate repository to the `gradle.build` file as we saw in the previous section. Additionally, you will need to add the following dependencies to your projects.
-
+```groovy
 	project(":core") {
 		dependencies {
 			compile "com.badlogicgames.ashley:ashley:1.1.0"
@@ -78,3 +78,4 @@ On the other hand, if you already have a Libgdx project and want to use Ashley y
 			compile "com.badlogicgames.ashley:ashley:1.1.0:sources"
 		}
 	}
+```
