@@ -2,8 +2,6 @@
 
 * **[[Home]]**
 * **[[About Entity Systems]]**
-  * [[Inheritance model]]
-  * [[Component based Entity Systems]]
 * **Ashley manual**
   * [[Getting started with Ashley]]
   * [[Framework overview]]
