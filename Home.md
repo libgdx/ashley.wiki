@@ -8,6 +8,8 @@ A tiny entity framework written in Java. It is inspired by frameworks like
 entity framework  without the use of black-magic and thus making the API easy
 and transparent to use.
 
+You do not know what an Component Based Entity System (ECS) is? Check the [[About Entity Systems]] page first. 
+
 ## About this wiki
 
 Throughout this wiki, we will cover the entirety of Ashley, the fundamentals of Entity Systems and how to design games following this approach.
