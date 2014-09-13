@@ -238,7 +238,7 @@ public interface EntityListener {
 }
 ```
 
-Intuitively, you need to register your listener with the engine.
+If you register your listener with the engine, you will be notified every time an entity is added or deleted.
 
 ```java
 engine.addEntityListener(listener);
@@ -248,6 +248,13 @@ You can also remove a listener from the engine.
 
 ```java
 engine.removeEntityListener(listener);
+```
+
+However, you might be interested in knowing when entities of a particular family are added to or removed from the engine. This can be useful to keep track of entities that should be processed by a given system. In this case, you will need to pass in the family to the `addEntityListener()` method.
+
+```java
+Family family = Family.getFor(PositionComponent.class, MovementComponent.class);
+engine.addEntityListener(family, listener);
 ```
 
 ### Updating the engine
