@@ -154,6 +154,7 @@ public abstract class EntitySystem {
 	public void removedFromEngine(Engine engine);
 	public void update(float deltaTime);
 	public boolean checkProcessing();
+	public void setProcessing(boolean processing);
 }
 ```
 
@@ -225,7 +226,11 @@ A system can be retrieved from an engine reference by its class.
 MovementSystem movementSystem = engine.getSystem(MovementSystem.class);
 ```
 
-If the `EntitySystem.checkProcessing()` method returns `false`, the engine will not call its `update()` method. So, if what you need is to temporarily pause a system, you do not really need to keep registering and unregistering it.
+You can enable/disable systems whenever you want. So, if what you need is to temporarily pause a system, you do not really need to keep registering and unregistering it. When a system is disabled, it will not be updated by the engine.
+
+```java
+movementSystem.setProcessing(false);
+``` 
 
 ### Entity events
 
