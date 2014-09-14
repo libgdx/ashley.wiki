@@ -24,7 +24,7 @@ Then you need to add the Ashley dependency.
 	<dependency>
 		<groupId>com.badlogicgames.ashley</groupId>
 		<artifactId>ashley</artifactId>
-		<version>1.1.0</version>
+		<version>1.2.0</version>
 	</dependency>
 ```
 ### Gradle
@@ -39,7 +39,7 @@ Add the Maven repositories to your `gradle.build` file.
 Add the dependency to the `dependencies` element.
 ```groovy
     dependencies {
-        compile "com.badlogicgames.ashley:ashley:1.1.0"
+        compile "com.badlogicgames.ashley:ashley:1.2.0"
     }
 ```
 ## Working from sources
