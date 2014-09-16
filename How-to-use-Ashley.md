@@ -187,27 +187,6 @@ public class MovementSystem extends EntitySystem {
 }
 ```
 
-Most of the time, you will only need to iterate over a family of entities. In that case you can just extend the `IteratingSystem` class and override its `processEntity()` method instead.
-
-```java
-public class MovementSystem extends IteratingSystem {
-	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
-	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
-
-	public MovementSystem() {
-		super(Family.getFor(PositionComponent.class, VelocityComponent.class))
-	}
-
-	public void processEntity(Entity entity, float deltaTime) {
-		PositionComponent position = pm.get(entity);
-		VelocityComponent velocity = vm.get(entity);
-		
-		position.x += velocity.x * deltaTime;
-		position.y += velocity.y * deltaTime;
-	}
-}
-```
-
 `Engine` will update all the registered entity systems every frame according to their priority order. The lower the priority level, the sooner the system will be updated. Keep in mind that you cannot change the priority of the system once its been added to the engine. Do the following to register a system with the engine.
 
 ```java
@@ -232,6 +211,8 @@ You can enable/disable systems whenever you want. So, if what you need is to tem
 ```java
 movementSystem.setProcessing(false);
 ``` 
+
+Ashley comes with a few [[Built-in Entity Systems|built-in entity systems]] that might make your life easier and avoid some boilerplate code.
 
 ### Entity events
 
