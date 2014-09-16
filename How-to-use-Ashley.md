@@ -6,6 +6,7 @@
 6. [Entity Systems](#entity-systems)
 7. [Entity Events](#entity-events)
 8. [Updating the engine](#updating-the-engine)
+9. [Special considerations](#special-considerations)
 
 One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
 
@@ -269,3 +270,10 @@ Everything is in place to start ticking the engine. You should be calling `Engin
 ```java
 engine.update(deltaTime);
 ```
+
+### Special considerations
+
+Here are a couple of details on how Ashley deals with special situations you might want to know about.
+
+* Entity removal requests will be delayed if issued while an entity system is being updated. This is because removing it immediately would affect family iteration. Outstanding removal operations will be carried out as soon as the next entity system finished updating.
+* Component additions and removals will also be delayed when in the middle of an entity system update call. This is for the same reasons as entity removals.
