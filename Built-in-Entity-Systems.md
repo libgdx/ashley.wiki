@@ -25,7 +25,7 @@ public class MovementSystem extends IteratingSystem {
 
 ### IntervalSystem
 
-Sometimes you might want to make a system not run every tick but after a specified amount of time. Rather than messing about with `setProcessing()` you might want to extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval(float)` method.
+Sometimes you might want to make a system not run every tick, but after a specified amount of time. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval(float)` method.
 
 
 ### IntervalIteratingSystem
