@@ -10,7 +10,7 @@ public class MovementSystem extends IteratingSystem {
 	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
 
 	public MovementSystem() {
-		super(Family.getFor(PositionComponent.class, VelocityComponent.class))
+		super(Family.getFor(PositionComponent.class, VelocityComponent.class));
 	}
 
 	public void processEntity(Entity entity, float deltaTime) {
