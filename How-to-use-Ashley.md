@@ -115,6 +115,19 @@ PositionComponent position = pm.get(entity);
 VelocityComponent velocity = vm.get(entity);
 ```
 
+If you dislike the idea of having to instantiate a `ComponentMapper` to efficiently retrieve components, you can always have a class that keeps all of them in one place.
+
+```java
+public class Mappers {
+	public static final ComponentMapper<PositionComponent> position = ComponentMapper.getFor(PositionComponent.class);
+	public static final ComponentMapper<VelocityComponent> velocity = ComponentMapper.getFor(VelocityComponent.class);
+	...
+}
+
+PositionComponent pos = Mappers.position.get(entity);
+VelocityComponent vel = Mappers.velocity.get(entity);
+```
+
 ### Entity families
 
 Entities with the same set of components can be grouped in [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
