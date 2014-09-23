@@ -25,7 +25,29 @@ public class MovementSystem extends IteratingSystem {
 
 ### IntervalSystem
 
-Sometimes you might want to make a system not run every tick, but after a specified amount of time. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval(float)` method.
+Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval(float)` method.
 
+```java
+public class MovementSystem extends IntervalSystem {
+	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
+	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
+	ImmutableArray<Entity> entities;
+
+	@Override
+	public void addedToEngine(Engine engine) {
+		entities = engine.getEntitiesFor(Family.getFor(PositionComponent.class, VelocityComponent.class));
+	}
+
+	protected void updateInterval() {
+		PositionComponent position = pm.get(entity);
+		VelocityComponent velocity = vm.get(entity);
+		
+		position.x += velocity.x * deltaTime;
+		position.y += velocity.y * deltaTime;
+	}
+}
+```
 
 ### IntervalIteratingSystem
+
+It is also possible to have the best of both worlds (`IteratingSystem` and `IntervalSystem`) thanks to [`IntervalIteratingSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalIteratingSystem.html). In this case, you will need to implement its `processEntity(Entity)` method.
