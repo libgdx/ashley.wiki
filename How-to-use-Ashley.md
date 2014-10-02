@@ -1,5 +1,5 @@
 1. [Engine](#engine)
-2. [Entities](#engines)
+2. [Entities](#entities)
 3. [Components](#components)
 4. [Retrieving components with ComponentMapper](#retrieving-components-with-componentmapper)
 5. [Entity families](#entity-families)
