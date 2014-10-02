@@ -28,7 +28,7 @@ In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/a
 
 ```java
 Entity entity = new Entity();
-int index = entity.getIndex();
+long id = entity.getId();
 ```
 
 Entities need to be explicitly added to the engine so as to be processed by systems.
