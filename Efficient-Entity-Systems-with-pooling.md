@@ -25,7 +25,13 @@ Instead of instantiating entity objects manually, we now have to do so through o
 Entity entity = engine.createEntity();
 ```
 
-Calling `Engine.removeEntity()` puts the entity back into the pool.
+Calling `Engine.removeEntity()` puts the entity back into the pool. After returning an entity to the pool, its id will be set to `0`. Valid entities will always have a non zero id.
+
+```java
+if (entity.getId() > 0L) {
+	// Entity is valid
+}
+```
 
 ### Pooled components
 
