@@ -24,7 +24,7 @@ You will learn more about the operations you can do with `Engine` throughout thi
 
 ### Entities
 
-In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components grouped under a unique identifier.
+In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
 
 ```java
 Entity entity = new Entity();
