@@ -55,7 +55,7 @@ If you want the most bleeding edge version of Ashley or prefer to make your own 
 
 ## Using Ashley in a Libgdx project
 
-If you are creating a new Libgdx project from scratch, use the [gdx-setup](git@github.com:libgdx/ashley.git) tool and tick the Ashley checkbox.
+If you are creating a new Libgdx project from scratch, use the [gdx-setup](http://bitly.com/1i3C7i3) tool and tick the Ashley checkbox.
 
 ![](http://i.imgur.com/Dp3bb9P.png)
 
