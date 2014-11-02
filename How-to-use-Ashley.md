@@ -133,7 +133,7 @@ VelocityComponent vel = Mappers.velocity.get(entity);
 Entities with the same set of components can be grouped in [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
 
 ```java
-Family family = Family.getFor(PositionComponent.class, VelocityComponent.class);
+Family family = Family.all(PositionComponent.class, VelocityComponent.class).get();
 ```
 
 A higher level of granularity can be achieved when it comes to grouping entities in families. You can specify:
@@ -145,9 +145,10 @@ A higher level of granularity can be achieved when it comes to grouping entities
 Imagine we want to group all entities that should be rendered. It certainly must have a position and either a texture or a particle system. Additionally, we need to make sure it is not invisible. These constraints can easily be represented the following way.
 
 ```java
-Family family = Family.getFor(ComponentType.getBitsFor(PositionComponent.class),
-							  ComponentType.getBitsFor(TextureComponent.class, ParticleComponent.class),
-							  ComponentType.getBitsFor(InvisibleComponent.class));
+Family family = Family.all(PositionComponent.class)
+					  .one(TextureComponent.class, ParticleComponent.class)
+					  .exclude(InvisibleComponent.class)
+					  .get();
 ```
 
 The `Engine` has the capability of providing the full collection of entities that match a specific family.
