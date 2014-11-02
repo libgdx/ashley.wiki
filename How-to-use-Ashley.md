@@ -156,6 +156,12 @@ The `Engine` has the capability of providing the full collection of entities tha
 ImmutableArray<Entity> entities = engine.getEntitiesFor(family);
 ```
 
+Iterating over them is really easy.
+
+```java
+for (Entity entity : entities) { ... }
+```
+
 ### Entity Systems
 
 [`EntitySystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntitySystem.html) derived classes contain the logic that process our game entities. These are the methods you can override.
