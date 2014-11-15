@@ -29,7 +29,7 @@ Then you need to add the Ashley dependency.
 ```
 ### Gradle
 
-Add the Maven repositories to your `gradle.build` file.
+Add the Maven repositories to your `build.gradle` file.
 ```groovy
     repositories {
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
@@ -59,7 +59,7 @@ If you are creating a new Libgdx project from scratch, use the [gdx-setup](http:
 
 ![](http://i.imgur.com/Dp3bb9P.png)
 
-On the other hand, if you already have a Libgdx project and want to use Ashley you need to add the appropriate repository to the `gradle.build` file as we saw in the previous section. Additionally, you will need to add the following dependencies to your projects.
+On the other hand, if you already have a Libgdx project and want to use Ashley you need to add the appropriate repository to the `build.gradle' file as we saw in the previous section. Additionally, you will need to add the following dependencies to your projects.
 ```groovy
 	project(":core") {
 		dependencies {
