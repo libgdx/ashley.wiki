@@ -191,7 +191,7 @@ public class MovementSystem extends EntitySystem {
 	public MovementSystem() {}
 
 	public void addedToEngine(Engine engine) {
-		entities = engine.getEntitiesFor(Family.getFor(PositionComponent.class, VelocityComponent.class));
+		entities = engine.getEntitiesFor(Family.all(PositionComponent.class, VelocityComponent.class).get());
 	}
 	
 	public void update(float deltaTime) {
@@ -260,7 +260,7 @@ engine.removeEntityListener(listener);
 However, you might be interested in knowing when entities of a particular family are added to or removed from the engine. This can be useful to keep track of entities that should be processed by a given system. In this case, you will need to pass in the family to the `addEntityListener()` method.
 
 ```java
-Family family = Family.getFor(PositionComponent.class, MovementComponent.class);
+Family family = Family.all(PositionComponent.class, MovementComponent.class).get();
 engine.addEntityListener(family, listener);
 ```
 
