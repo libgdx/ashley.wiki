@@ -15,7 +15,7 @@ public class MovementSystem extends IteratingSystem {
 	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
 
 	public MovementSystem() {
-		super(Family.getFor(PositionComponent.class, VelocityComponent.class));
+		super(Family.all(PositionComponent.class, VelocityComponent.class).get());
 	}
 
 	public void processEntity(Entity entity, float deltaTime) {
@@ -40,7 +40,7 @@ public class MovementSystem extends IntervalSystem {
 
 	@Override
 	public void addedToEngine(Engine engine) {
-		entities = engine.getEntitiesFor(Family.getFor(PositionComponent.class, VelocityComponent.class));
+		entities = engine.getEntitiesFor(Family.all(PositionComponent.class, VelocityComponent.class).get());
 	}
 
 	protected void updateInterval() {
@@ -70,7 +70,7 @@ public class RenderingSystem extends SortedIteratingSystem {
 	private ComponentMapper<PositionComponent> pm;
 
 	public RenderingSystem() {
-		super(Family.getFor(RenderableComponent.class, PositionComponent.class), new ZComparator());
+		super(Family.all(RenderableComponent.class, PositionComponent.class).get(), new ZComparator());
 
 		rm = ComponentMapper.getFor(RenderableComponent.class);
 		pm = ComponentMapper.getFor(PositionComponent.class);
