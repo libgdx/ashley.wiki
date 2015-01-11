@@ -31,7 +31,7 @@ Entity entity = new Entity();
 long id = entity.getId();
 ```
 
-Entities need to be explicitly added to the engine so as to be processed by systems.
+Entities need to be explicitly added to the engine so as to be processed by systems. Entities will have invalid IDs until they're added to an engine.
 
 ```java
 engine.addEntity(entity);
@@ -41,6 +41,12 @@ Removing entities from the engine is rather simple.
 
 ```java
 engine.removeEntity(entity);
+```
+
+Entities can be retrieved from the engine using their ID.
+
+```java
+Entity entity = engine.getById(entityId);
 ```
 
 ### Components
