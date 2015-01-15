@@ -101,7 +101,7 @@ The [`ImmutableArray`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/
 Here is an example of how you can iterate over an `ImmutableArray<Component>`.
 
 ```java
-for (int i = 0; int < components.size(); ++i) {
+for (int i = 0; i < components.size(); ++i) {
 	Component c = components.get(i);
 	...
 }
