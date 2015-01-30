@@ -23,23 +23,26 @@ public class MovementSystem extends IteratingSystem {
 			PositionComponent position = pm.get(entity);
 			VelocityComponent velocity = vm.get(entity);
 			
-			position.x += velocity.x * interval;
-			position.y += velocity.y * interval;
+			position.x += velocity.x * deltaTime;
+			position.y += velocity.y * deltaTime;
 		}
 	}
-}
 }
 ```
 
 ### IntervalSystem
 
-Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval(float)` method.
+Sometimes you might want to make a system not run every tick, but at constant intervals. Rather than messing about with `setProcessing()` you can extend the [`IntervalSystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/systems/IntervalSystem.html) class and implement its `updateInterval()` method.
 
 ```java
 public class MovementSystem extends IntervalSystem {
 	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
 	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
 	ImmutableArray<Entity> entities;
+
+	public MovementSystem (float interval){
+		super(interval);
+	}
 
 	@Override
 	public void addedToEngine(Engine engine) {
@@ -50,8 +53,8 @@ public class MovementSystem extends IntervalSystem {
 		PositionComponent position = pm.get(entity);
 		VelocityComponent velocity = vm.get(entity);
 		
-		position.x += velocity.x * deltaTime;
-		position.y += velocity.y * deltaTime;
+		position.x += velocity.x * interval;
+		position.y += velocity.y * interval;
 	}
 }
 ```
