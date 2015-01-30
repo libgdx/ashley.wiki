@@ -49,6 +49,7 @@ public class MovementSystem extends IntervalSystem {
 		entities = engine.getEntitiesFor(Family.all(PositionComponent.class, VelocityComponent.class).get());
 	}
 
+	@Override
 	protected void updateInterval() {
 		PositionComponent position = pm.get(entity);
 		VelocityComponent velocity = vm.get(entity);
