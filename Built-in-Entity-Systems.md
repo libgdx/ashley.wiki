@@ -36,29 +36,29 @@ Sometimes you might want to make a system not run every tick, but at constant in
 
 ```java
 public class MovementSystem extends IntervalSystem {
-	private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
-	private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
-	ImmutableArray<Entity> entities;
+    private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
+    private ComponentMapper<VelocityComponent> vm = ComponentMapper.getFor(VelocityComponent.class);
+    ImmutableArray<Entity> entities;
 
-	public MovementSystem (float interval){
-		super(interval);
-	}
+    public MovementSystem (float interval){
+        super(interval);
+    }
 
-	@Override
-	public void addedToEngine(Engine engine) {
-		entities = engine.getEntitiesFor(Family.all(PositionComponent.class, VelocityComponent.class).get());
-	}
+    @Override
+    public void addedToEngine(Engine engine) {
+        entities = engine.getEntitiesFor(Family.all(PositionComponent.class, VelocityComponent.class).get());
+    }
 
-	@Override
-	protected void updateInterval() {
-    	        for (Entity entity : entities) {
-	                PositionComponent position = pm.get(entity);
-        	        VelocityComponent velocity = vm.get(entity);
+    @Override
+    protected void updateInterval() {
+        for (Entity entity : entities) {
+            PositionComponent position = pm.get(entity);
+            VelocityComponent velocity = vm.get(entity);
 
-	                position.x += velocity.x * interval;
-	                position.y += velocity.y * interval;
-                }
+            position.x += velocity.x * interval;
+            position.y += velocity.y * interval;
         }
+    }
 }
 ```
 
