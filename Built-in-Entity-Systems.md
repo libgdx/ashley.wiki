@@ -51,12 +51,14 @@ public class MovementSystem extends IntervalSystem {
 
 	@Override
 	protected void updateInterval() {
-		PositionComponent position = pm.get(entity);
-		VelocityComponent velocity = vm.get(entity);
-		
-		position.x += velocity.x * interval;
-		position.y += velocity.y * interval;
-	}
+    	        for (Entity entity : entities) {
+	                PositionComponent position = pm.get(entity);
+        	        VelocityComponent velocity = vm.get(entity);
+
+	                position.x += velocity.x * interval;
+	                position.y += velocity.y * interval;
+                }
+        }
 }
 ```
 
