@@ -87,7 +87,7 @@ public class RenderingSystem extends SortedIteratingSystem {
 		// Render the entity
 	}
 
-	private static class ZComparator implements Comparator<Entity> {
+	private class ZComparator implements Comparator<Entity> {
 		@Override
 		public int compare(Entity e1, Entity e2) {
 			return (int)Math.signum(pm.get(e1).z - pm.get(e2).z);
