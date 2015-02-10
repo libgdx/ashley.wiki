@@ -4,8 +4,8 @@ The first thing you will want to do is to get Ashley into your project. You have
 
 Ashley is available in Maven. The easiest way of going about this is to add the framework as a dependency of an existing [Maven](http://maven.apache.org/) or [Gradle](http://www.gradle.org/) project. There are two kinds of Ashley releases.
 
-* **Official**: well tested, stable packages that get released periodically. Its URL is: https://oss.sonatype.org/content/repositories/releases
-* **Snapshots**: the result of nightly builds, they are more likely to break in unexpected ways. It's URL is: https://oss.sonatype.org/content/repositories/snapshots
+* **[Official](https://oss.sonatype.org/content/repositories/releases)**: well tested, stable packages that get released periodically.
+* **[Snapshots](https://oss.sonatype.org/content/repositories/snapshots)**: the result of nightly builds, they are more likely to break in unexpected ways.
 
 ### Maven
 
