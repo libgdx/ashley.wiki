@@ -83,5 +83,5 @@ On the other hand, if you already have a Libgdx project and want to use Ashley y
 If you are targeting the browser, do not forget to update your `GdxDefinition.gwt.xml` and `GdxDefinitionSuperdev.gwt.xml` files with the proper inheritance element.
 
 ```xml
-<inherits name='com.badlogic.gdx.ashley' />
+<inherits name='com.badlogic.ashley' />
 ```
