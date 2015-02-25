@@ -98,11 +98,19 @@ ImmutableArray<Component> components = entity.getComponents();
 
 The [`ImmutableArray`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/utils/ImmutableArray.html) class lets you access the contents of the underlying array but it disallows any modifications to the actual array. You can iterate over the components and even modify them. However, it is impossible to remove or add new components this way.
 
-Here is an example of how you can iterate over an `ImmutableArray<Component>`.
+You can iterate over an `ImmutableArray<Component>` either with a classic loop.
 
 ```java
 for (int i = 0; i < components.size(); ++i) {
 	Component c = components.get(i);
+	...
+}
+```
+
+Or a *for each* approach.
+
+```java
+for (Component c : components) {
 	...
 }
 ```
