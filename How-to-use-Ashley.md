@@ -46,7 +46,7 @@ engine.removeEntity(entity);
 Entities can be retrieved from the engine using their ID.
 
 ```java
-Entity entity = engine.getEntity(entityId);
+Entity entity = engine.getEntity(id);
 ```
 
 ### Components
