@@ -51,7 +51,7 @@ Entity entity = engine.getEntity(id);
 
 ### Components
 
-[Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to extend the Component abstract class.
+[Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to extend the `Component` abstract class.
 
 In the following example we define two components: `PositionComponent` and `VelocityComponent`.
 
