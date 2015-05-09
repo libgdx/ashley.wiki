@@ -45,7 +45,7 @@ Add the dependency to the `dependencies` element.
 
 ###Nightly builds
 
-If you want the bleeding edge version of Ashley, you can get the nightly builds by using the dependency: `com.badlogicgames.gdx:ashley:1.4.1-SNAPSHOT`.
+If you want the bleeding edge version of Ashley, you can get the nightly builds by using the dependency: `com.badlogicgames.ashley:ashley:1.4.1-SNAPSHOT`.
 
 ## Working from sources
 
