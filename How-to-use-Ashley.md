@@ -51,23 +51,23 @@ Entity entity = engine.getEntity(id);
 
 ### Components
 
-[Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to extend the `Component` abstract class.
+[Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to implement the `Component` interface.
 
 In the following example we define two components: `PositionComponent` and `VelocityComponent`.
 
 ```java
-public class PositionComponent extends Component {
+public class PositionComponent implements Component {
 	public float x = 0.0f;
 	public float y = 0.0f;
 }
 
-public class VelocityComponent extends Component {
+public class VelocityComponent implements Component {
 	public float x = 0.0f;
 	public float y = 0.0f;
 }
 ```
 
-The collection of components an entity has will determine its behavior. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
+The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
 
 ```java
 entity.add(new PositionComponent());
