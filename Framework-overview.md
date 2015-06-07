@@ -3,7 +3,7 @@ Ashley offers a very simple and easy to understand API. Here is an UML class dia
 ![](http://i.imgur.com/rkUM4VD.png)
 
 * **[Entity](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html)**: simple containers of components.
-* **[Component](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html)**: base class for your game components, they are supposed to be bags of data with no logic whatsoever.
+* **[Component](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html)**: interface for your game Components to implement, they are supposed to be bags of data with no logic whatsoever.
 * **[ComponentMapper]()**: provides super fast component retrieval of entities.
 * **[Family](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html)**: used to represent a set of entities with a specific collection of components.
 * **[Engine](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Engine.html)**: main class of the framework, manages all entities, systems and listeners.
