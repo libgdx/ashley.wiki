@@ -278,6 +278,14 @@ Family family = Family.all(PositionComponent.class, MovementComponent.class).get
 engine.addEntityListener(family, listener);
 ```
 
+You can control the order in which the listeners are notified of entity events by specifying a priority when registering them with the engine. Lower priority means the listener will be notified earlier.
+
+```java
+engine.addEntityListener(familyA, 0, listenerA);
+engine.addEntityListener(familyB, 1, listenerB);
+engine.addEntityListener(0, listenerC);
+```
+
 ### Updating the engine
 
 Everything is in place to start ticking the engine. You should be calling `Engine.update()` once per frame with the elapsed time since the last frame. This will trigger an update on all the systems according to their priority order and thus, our game logic will work its magic.
