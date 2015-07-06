@@ -67,14 +67,16 @@ public class VelocityComponent implements Component {
 }
 ```
 
-The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy. However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
+The collection of components an entity has will determine its behaviour. Adding components to an entity is dead easy.
 
 ```java
 entity.add(new PositionComponent());
 entity.add(new VelocityComponent());
 ```
 
-You can remove components from entities any time.
+However, mind that Entities can only hold one component instance of each class. So, if you try to add two instances of the same class, the second one will replace the old one.
+
+You can remove components from entities at any time.
 
 ```java
 entity.remove(PositionComponent.class);
