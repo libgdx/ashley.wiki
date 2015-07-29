@@ -31,7 +31,7 @@ Entity entity = new Entity();
 long id = entity.getId();
 ```
 
-Entities need to be explicitly added to the engine so as to be processed by systems. Entities will have invalid IDs until they're added to an engine.
+Entities need to be explicitly added to the engine so as to be processed by systems. Entities will have invalid IDs until they're added to an engine. Be careful not to add the same entity to an engine twice as that will throw an exception.
 
 ```java
 engine.addEntity(entity);
