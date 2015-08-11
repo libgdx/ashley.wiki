@@ -273,7 +273,7 @@ You can also remove a listener from the engine.
 engine.removeEntityListener(listener);
 ```
 
-However, you might be interested in knowing when entities of a particular family are added to or removed from the engine. This can be useful to keep track of entities that should be processed by a given system. In this case, you will need to pass in the family to the `addEntityListener()` method.
+However, you might be interested in knowing when entities enter or leave a particular family. This can be useful to keep track of when components of a particular type are added to or removed from entities. For example, you may want to know whenever a `PhysicsComponent` is removed from an entity so you can destroy the physics body from the Box2D `World`. In this case, you will need to pass in the family to the `addEntityListener()` method.
 
 ```java
 Family family = Family.all(PositionComponent.class, MovementComponent.class).get();
