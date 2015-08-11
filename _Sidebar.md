@@ -1,7 +1,7 @@
 #Table of contents
 
 * **[[Home]]**
-* **[[About Entity Systems]]**
+* **[About Entity Systems](http://www.gamedev.net/page/resources/_/technical/game-programming/understanding-component-entity-systems-r3013)**
 * **Ashley manual**
   * [[Getting started with Ashley]]
   * [[Framework overview]]
