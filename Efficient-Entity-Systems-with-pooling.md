@@ -35,10 +35,10 @@ if (entity.getId() > 0L) {
 
 ### Pooled components
 
-Your components now need to extends the `Component` class, implement the `Poolable` interface and have a default constructor. This allows them to reset their state after they have been used.
+Your components now need to implement the `Poolable` interface in addition to `Component`, and have a default constructor and `reset()` method. This allows them to be created and to reset their state after they have been used.
 
 ```java
-public class PositionComponent extends Component implements Poolable {
+public class PositionComponent implements Component, Poolable {
 	public float x = 0.0f;
 	public float y = 0.0f;
 	
