@@ -24,14 +24,13 @@ You will learn more about the operations you can do with `Engine` throughout thi
 
 ### Entities
 
-In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components grouped under a unique identifier. All non zero entity IDs are considered valid.
+In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components.
 
 ```java
 Entity entity = new Entity();
-long id = entity.getId();
 ```
 
-Entities need to be explicitly added to the engine so as to be processed by systems. Entities will have invalid IDs until they're added to an engine. Be careful not to add the same entity to an engine twice as that will throw an exception.
+Entities need to be explicitly added to the engine so as to be processed by systems although, be careful not to add the same entity to an engine twice as that will throw an exception.
 
 ```java
 engine.addEntity(entity);
@@ -41,12 +40,6 @@ Removing entities from the engine is rather simple.
 
 ```java
 engine.removeEntity(entity);
-```
-
-Entities can be retrieved from the engine using their ID.
-
-```java
-Entity entity = engine.getEntity(id);
 ```
 
 ### Components
