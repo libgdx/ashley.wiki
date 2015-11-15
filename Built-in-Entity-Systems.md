@@ -53,6 +53,7 @@ public class MovementSystem extends IntervalSystem {
             PositionComponent position = pm.get(entity);
             VelocityComponent velocity = vm.get(entity);
 
+            float interval = getInterval();
             position.x += velocity.x * interval;
             position.y += velocity.y * interval;
         }
