@@ -266,12 +266,14 @@ You can also remove a listener from the engine.
 engine.removeEntityListener(listener);
 ```
 
-However, you might be interested in knowing when entities enter or leave a particular family. This can be useful to keep track of when components of a particular type are added to or removed from entities. For example, you may want to know whenever a `PhysicsComponent` is removed from an entity so you can destroy the physics body from the Box2D `World`. In this case, you will need to pass in the family to the `addEntityListener()` method.
+However, you might be interested in knowing when entities enter or leave a particular family. This can be useful to keep track of when components of a particular type are added to or removed from entities. For example, you may want to know whenever an entity with a `PhysicsComponent` is removed from the engine so you can destroy the physics body from the Box2D `World`. In this case, you will need to pass in the family to the `addEntityListener()` method.
 
 ```java
-Family family = Family.all(PositionComponent.class, MovementComponent.class).get();
+Family family = Family.all(PhysicsComponent).get();
 engine.addEntityListener(family, listener);
 ```
+
+Note that if the component was removed from the entity (but the entity remains in the engine), the listener will only be called after the entity is already removed (see issues [#186](https://github.com/libgdx/ashley/issues/186), [#188](https://github.com/libgdx/ashley/issues/188) and [#193](https://github.com/libgdx/ashley/issues/193))
 
 You can control the order in which the listeners are notified of entity events by specifying a priority when registering them with the engine. Lower priority means the listener will be notified earlier.
 
