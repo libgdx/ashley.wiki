@@ -273,7 +273,7 @@ Family family = Family.all(PhysicsComponent).get();
 engine.addEntityListener(family, listener);
 ```
 
-Note that if the component was removed from the entity (but the entity remains in the engine), the listener will only be called after the entity is already removed (see issues [#186](https://github.com/libgdx/ashley/issues/186), [#188](https://github.com/libgdx/ashley/issues/188) and [#193](https://github.com/libgdx/ashley/issues/193))
+Note that if the component was removed from the entity (but the entity remains in the engine), the listener will only be called after the component is already removed (see issues [#186](https://github.com/libgdx/ashley/issues/186), [#188](https://github.com/libgdx/ashley/issues/188) and [#193](https://github.com/libgdx/ashley/issues/193))
 
 You can control the order in which the listeners are notified of entity events by specifying a priority when registering them with the engine. Lower priority means the listener will be notified earlier.
 
