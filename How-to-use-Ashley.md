@@ -296,4 +296,4 @@ engine.update(deltaTime);
 Here are a couple of details on how Ashley deals with special situations you might want to know about.
 
 * Entity removal requests will be delayed if issued while an entity system is being updated. This is because removing it immediately would affect family iteration. Outstanding removal operations will be carried out as soon as the next entity system finishes updating.
-* Component additions and removals will also be delayed when in the middle of an entity system update call. This is for the same reasons as entity removals.
+* Component additions and removals will always take effect immediately. However, listeners, including family membership, will only be notified after the next system update finishes. This is for the same reasons as entity removals.
