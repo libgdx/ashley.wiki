@@ -12,6 +12,12 @@ Ludum Dare 34 game where you play as a friendly volcano just trying to save the 
 
 ![](http://i.imgur.com/MYcfwWw.jpg)
 
+### [Roto](http://ludumdare.com/compo/ludum-dare-34/?action=preview&uid=3308)
+
+Roto is a two button pseudo platformer where you control the character indirectly by rotating the entire world around it. Made in 48 hours for the Ludum Dare 34 compo.
+
+![](http://i.imgur.com/b9JLIag.gif)
+
 ## Closed source projects
 
 
