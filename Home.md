@@ -10,6 +10,8 @@ and transparent to use.
 
 You do not know what an Component Based Entity System (ECS) is? Check the [[About Entity Systems]] page first. 
 
+Here is a list of [games made with Ashley](https://github.com/libgdx/ashley/wiki/Games-made-with-Ashley).
+
 ## About this wiki
 
 Throughout this wiki, we will cover the entirety of Ashley, the fundamentals of Entity Systems and how to design games following this approach.
