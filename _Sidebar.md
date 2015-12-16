@@ -8,6 +8,5 @@
   * [[How to use Ashley]]
   * [[Built-in Entity Systems]]
   * [[Efficient Entity Systems with pooling]]
-* **Demos**
-  * [Super Jumper](https://github.com/siondream/ashley-superjumper)
+* **[[Games made with Ashley]]**
 * **[[Performance comparison with other ECS frameworks]]**
