@@ -34,6 +34,6 @@ Hardcore procedural arcade in old fashion style.
 
 ![](http://i.imgur.com/YG4RKx0.png?1)
 ![](http://i.imgur.com/wNznFlc.png?1)
-![](http://i.imgur.com/zGrKltB.png?1)
+![](http://i.imgur.com/6xMSSFi.png?1)
 
 ## Closed source projects
