@@ -1,3 +1,5 @@
+Are you thinking of using Ashley for a game project but are unsure as to whether or not it can power great games? Take a look at the list below for some examples.
+
 ## Open source projects
 
 ### [Ashley Super Jumper](https://github.com/saltares/ashley-superjumper)
