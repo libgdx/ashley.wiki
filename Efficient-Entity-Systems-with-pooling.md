@@ -74,13 +74,13 @@ This will most likely result in a considerable amount of garbage for the collect
 
 For a class:
 
-```
+```xml
 <extend-configuration-property name="gdx.reflect.include" value="com.gdx.game.SomeClass" />
 ```
 
 For a package:
 
-```
+```xml
 <extend-configuration-property name="gdx.reflect.include" value="com.gdx.game.somepackage" />
 ```
 
