@@ -68,4 +68,20 @@ engine.clearPools();
 
 This will most likely result in a considerable amount of garbage for the collector to deal with. However, it might be the advisable way of doing things depending on the context. During gameplay, you might have been retrieving a lot of entities and components from the pools, which made them grow. Getting that memory back once a level has been completed would be a good idea if you need it for other purposes.
 
+### Reflection and GWT
+
+`PooledEngine` uses a `ReflectionPool` to efficiently manage memory. As specified in the [Libgdx reflection API documentation](https://github.com/libgdx/libgdx/wiki/Reflection), you need to tell GWT, which classes and/or packages should be made available for reflection via the `gwt.xml` files.
+
+For a class:
+
+```
+<extend-configuration-property name="gdx.reflect.include" value="com.gdx.game.SomeClass" />
+```
+
+For a package:
+
+```
+<extend-configuration-property name="gdx.reflect.include" value="com.gdx.game.somepackage" />
+```
+
 Magic! Now the garbage collector will not bother you at all.
