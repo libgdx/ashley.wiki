@@ -38,3 +38,10 @@ Available for [Android](https://play.google.com/store/apps/details?id=com.crashi
 ![](http://i.imgur.com/YG4RKx0.png?1)
 ![](http://i.imgur.com/wNznFlc.png?1)
 ![](http://i.imgur.com/6xMSSFi.png?1)
+
+
+### [Angry John](http://angryjohngame.com/)
+
+Roguelike shooter with modular weapon building.
+
+![](http://i.imgur.com/shdEhqx.png?1)
