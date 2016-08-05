@@ -33,7 +33,7 @@ Ludum Dare 34 game where you control a cow on a planet who must collect hay.
 ### [Get React](https://play.google.com/store/apps/details?id=com.crashinvaders.magnetter.android)
 
 Hardcore procedural arcade in old fashion style.
-Available for [Android](https://play.google.com/store/apps/details?id=com.crashinvaders.magnetter.android), [iOS](https://itunes.apple.com/app/id1075864120) and as [WEB demo](crashinvaders.com/getreact/).
+Available for [Android](https://play.google.com/store/apps/details?id=com.crashinvaders.magnetter.android), [iOS](https://itunes.apple.com/app/id1075864120) and as [WEB demo](http://crashinvaders.com/getreact/).
 
 ![](http://i.imgur.com/YG4RKx0.png?1)
 ![](http://i.imgur.com/wNznFlc.png?1)
