@@ -1,4 +1,4 @@
-#Table of contents
+# Table of contents
 
 * **[[Home]]**
 * **[About Entity Systems](https://www.gamedev.net/articles/programming/general-and-gameplay-programming/understanding-component-entity-systems-r3013)**
