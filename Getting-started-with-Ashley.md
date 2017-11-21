@@ -43,7 +43,7 @@ Add the dependency to the `dependencies` element.
     }
 ```
 
-###Nightly builds
+### Nightly builds
 
 If you want the bleeding edge version of Ashley, you can get the nightly builds by using the dependency: `com.badlogicgames.ashley:ashley:1.7.1-SNAPSHOT`.
 
