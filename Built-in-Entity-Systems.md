@@ -75,13 +75,11 @@ Let's say we're writing a `RenderingSystem` that processes entities with a `Rend
 ```java
 public class RenderingSystem extends SortedIteratingSystem {
 	private ComponentMapper<RenderableComponent> rm;
-	private ComponentMapper<PositionComponent> pm;
 
 	public RenderingSystem() {
 		super(Family.all(RenderableComponent.class, PositionComponent.class).get(), new ZComparator());
 
 		rm = ComponentMapper.getFor(RenderableComponent.class);
-		pm = ComponentMapper.getFor(PositionComponent.class);
 	}
 
 	protected void processEntity(Entity entity, float deltaTime) {
@@ -89,6 +87,8 @@ public class RenderingSystem extends SortedIteratingSystem {
 	}
 
 	private static class ZComparator implements Comparator<Entity> {
+		private ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
+		
 		@Override
 		public int compare(Entity e1, Entity e2) {
 			return (int)Math.signum(pm.get(e1).z - pm.get(e2).z);
