@@ -59,3 +59,9 @@ Roguelike shooter with modular weapon building.
 Cross platform MMORPG for Android and PC.
 
 ![](https://i.imgur.com/h50ssU0.png?1)
+
+### [GalaxSeed](https://roaringcatgames.itch.io/galaxseed)
+
+On your way back home through the solar system, you will encounter countless lifeless obstacles which you must dodge. Using your small arsenal of galactic gardening tools, you can plant life onto these obstacles to calm them and grant you an easier path back home. Dodge everything, and Plant Trees! 
+
+![](https://img.itch.zone/aW1hZ2UvNzE0NzEvMzY4MTMwLmdpZg==/794x1000/B1F%2B6u.gif)
