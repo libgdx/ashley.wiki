@@ -14,6 +14,14 @@ Ludum Dare 34 game where you play as a friendly volcano just trying to save the 
 
 ![](http://i.imgur.com/MYcfwWw.jpg)
 
+### [Junk in the Bunk](http://ludumdare.com/compo/ludum-dare-37/?action=preview&uid=58120)
+
+Junk in the Bunk is a game where you play the role of a doomdsay prepper that has just finished his bunker. Unfortunately, a meteor is already on its way, and you have to rush to fill your bunker with the supplies you want with you through the end of the world!
+
+Rush to store your supplies in the bunker before the end comes!! 
+
+![](http://ludumdare.com/compo/wp-content/compo2/593814/58120-shot1-1481595607.png)
+
 ### [Roto](http://ludumdare.com/compo/ludum-dare-34/?action=preview&uid=3308)
 
 Roto is a two button pseudo platformer where you control the character indirectly by rotating the entire world around it. Made in 48 hours for the Ludum Dare 34 compo.
