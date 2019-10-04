@@ -2,9 +2,9 @@ Are you thinking of using Ashley for a game project but are unsure as to whether
 
 ## Open source projects
 
-### [Ashley Super Jumper](https://github.com/saltares/ashley-superjumper)
+### [Ashley Super Jumper](https://github.com/dsaltares/ashley-superjumper)
 
-Remake of the [Super Jumper](https://github.com/libgdx/libgdx-demo-superjumper) Libgdx demo game.
+Remake of the [Super Jumper](https://github.com/dsaltares/ashley-superjumper) Libgdx demo game.
 
 ![](http://i.imgur.com/uyxcews.png)
 
