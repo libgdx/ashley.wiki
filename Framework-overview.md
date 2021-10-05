@@ -1,6 +1,6 @@
 Ashley offers a very simple and easy to understand API. Here is an UML class diagram that will help you understand Ashley's architecture.
 
-![](http://i.imgur.com/rkUM4VD.png)
+![](http://i.imgur.com/BCNKl0f.png)
 
 * **[Entity](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html)**: simple containers of components.
 * **[Component](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html)**: interface for your game Components to implement, they are supposed to be bags of data with no logic whatsoever.
