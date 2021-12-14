@@ -35,7 +35,7 @@ if (entity.getId() > 0L) {
 
 ### Pooled components
 
-Your components now need to implement the `Poolable` interface in addition to `Component`, and have a default constructor and `reset()` method. This allows them to be created and to reset their state after they have been used. Note the reset() method will not be called if a Component' pool is full and the instance is to be disgarded.
+Your components now need to implement the `Poolable` interface in addition to `Component`, and have a default constructor and `reset()` method. This allows them to be created and to reset their state after they have been used. Note the reset() method will not be called if the ComponentPool for that type is full and the instance is to be disgarded.
 
 ```java
 public class PositionComponent implements Component, Poolable {
