@@ -8,13 +8,13 @@
 8. [Updating the engine](#updating-the-engine)
 9. [Special considerations](#special-considerations)
 
-One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
+One of Ashley's main advantages is its clean API, which makes it easy to use the right way and hard to break it. Let us take a look at how to use it, step by step. Bear in mind this is just a guide, for a complete API reference, please refer to the [javadocs](https://javadoc.io/doc/com.badlogicgames.ashley/ashley/latest/index.html).
 
 First, make sure you understand what an [[Entity System|About Entity Systems]] is.
 
 ### Engine
 
-The [`Engine`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Engine.html) class is the center of the framework. Typically, you would have only one instance per application.
+The [`Engine`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/Engine.html) class is the center of the framework. Typically, you would have only one instance per application.
 
 ```java
 Engine engine = new Engine();
@@ -24,7 +24,7 @@ You will learn more about the operations you can do with `Engine` throughout thi
 
 ### Entities
 
-In Ashley, [entities](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Entity.html) are simple bags of components.
+In Ashley, [entities](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/Entity.html) are simple bags of components.
 
 ```java
 Entity entity = new Entity();
@@ -44,7 +44,7 @@ engine.removeEntity(entity);
 
 ### Components
 
-[Components](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to implement the `Component` interface.
+[Components](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/Component.html) are meant to be data bags and nothing more. All logic should be placed in entity systems. To define a new component, you only need to implement the `Component` interface.
 
 In the following example we define two components: `PositionComponent` and `VelocityComponent`.
 
@@ -91,7 +91,7 @@ You can get them all at once by doing this.
 ImmutableArray<Component> components = entity.getComponents();
 ```
 
-The [`ImmutableArray`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/utils/ImmutableArray.html) class lets you access the contents of the underlying array but it disallows any modifications to the actual array. You can iterate over the components and even modify them. However, it is impossible to remove or add new components this way.
+The [`ImmutableArray`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/utils/ImmutableArray.html) class lets you access the contents of the underlying array but it disallows any modifications to the actual array. You can iterate over the components and even modify them. However, it is impossible to remove or add new components this way.
 
 You can iterate over an `ImmutableArray<Component>` either with a classic loop.
 
@@ -112,7 +112,7 @@ for (Component c : components) {
 
 ### Retrieving components with ComponentMapper
 
-The [`ComponentMapper`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/ComponentMapper.html) class offers lightning fast component retrieval from entities. You should have one instance per component class you need access to. Conveniently, you can use the same instance to access the same component type for different entities.
+The [`ComponentMapper`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/ComponentMapper.html) class offers lightning fast component retrieval from entities. You should have one instance per component class you need access to. Conveniently, you can use the same instance to access the same component type for different entities.
 
 ```java
 ComponentMapper<PositionComponent> pm = ComponentMapper.getFor(PositionComponent.class);
@@ -139,7 +139,7 @@ VelocityComponent vel = Mappers.velocity.get(entity);
 
 ### Entity families
 
-Entities with the same set of components can be grouped in [`Family`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/Family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
+Entities with the same set of components can be grouped in [`Family`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/Family.html) objects. You can obtain a `Family` by specifying the list of component classes the entities belonging to said family must possess. This should satisfy most of your entity classification needs.
 
 ```java
 Family family = Family.all(PositionComponent.class, VelocityComponent.class).get();
@@ -174,7 +174,7 @@ for (Entity entity : entities) { ... }
 
 ### Entity Systems
 
-[`EntitySystem`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntitySystem.html) derived classes contain the logic that process our game entities. These are the methods you can override.
+[`EntitySystem`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/EntitySystem.html) derived classes contain the logic that process our game entities. These are the methods you can override.
 
 ```java
 public abstract class EntitySystem {
@@ -245,7 +245,7 @@ Ashley comes with a few [[Built-in Entity Systems|built-in entity systems]] that
 
 ### Entity events
 
-By implementing the [`EntityListener`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/EntityListener.html) interface you can easily be notified of entity related events.
+By implementing the [`EntityListener`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/EntityListener.html) interface you can easily be notified of entity related events.
 
 ```java
 public interface EntityListener {
