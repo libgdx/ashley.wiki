@@ -9,10 +9,11 @@ First of all, you have to use the [`PooledEngine`](https://javadoc.io/static/com
 The `PooledEngine` constructor is the right place to pass in our pools configuration.
 
 ```java
-PooledEngine engine = new PooledEngine(entityPoolInitialSize,
-									   entityPoolMaxSize,
-									   componentPoolInitialSize,
-									   componentPoolMaxSize);
+PooledEngine engine = new PooledEngine(
+		entityPoolInitialSize,
+		entityPoolMaxSize,
+		componentPoolInitialSize,
+		componentPoolMaxSize);
 ```
 
 Each component class will have a dedicated pool with the specified configuration.
