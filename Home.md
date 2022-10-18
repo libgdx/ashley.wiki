@@ -16,7 +16,7 @@ Here is a list of [games made with Ashley](https://github.com/libgdx/ashley/wiki
 
 Throughout this wiki, we will cover the entirety of Ashley, the fundamentals of Entity Systems and how to design games following this approach.
 
-This is a manual, for a comprehensive API reference, check the [official javadocs](http://libgdx.badlogicgames.com/ashley/docs/).
+This is a manual, for a comprehensive API reference, check the [official javadocs](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4).
 
 ## Technical considerations
 
