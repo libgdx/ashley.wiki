@@ -1,10 +1,10 @@
-In games where entities are constantly created and destroyed the [garbage collector](http://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html) might become a problem. Imagine a space shooter where ships are firing projectiles at very high rates and explosions come and go rather fast. There is no way a phone can run such scenario without the occasional and unacceptable GC stall.
+In games where entities are constantly created and destroyed the [garbage collector](https://www.oracle.com/webfolder/technetwork/tutorials/obe/java/gc01/index.html) might become a problem. Imagine a space shooter where ships are firing projectiles at very high rates and explosions come and go rather fast. There is no way a phone can run such scenario without the occasional and unacceptable GC stall.
 
-Luckily enough, Ashley has been designed with both ease of use and performance in mind. It features a very convenient [pooling system](http://en.wikipedia.org/wiki/Object_pool_pattern) which will solve this problem without too much hassle.
+Luckily enough, Ashley has been designed with both ease of use and performance in mind. It features a very convenient [pooling system](https://en.wikipedia.org/wiki/Object_pool_pattern) which will solve this problem without too much hassle.
 
 ### PooledEngine
 
-First of all, you have to use the [`PooledEngine`](http://libgdx.badlogicgames.com/ashley/docs/com/badlogic/ashley/core/PooledEngine.html) class instead of the regular `Engine` one. This class adds both entity and component pooling.
+First of all, you have to use the [`PooledEngine`](https://javadoc.io/static/com.badlogicgames.ashley/ashley/1.7.4/com/badlogic/ashley/core/PooledEngine.html) class instead of the regular `Engine` one. This class adds both entity and component pooling.
 
 The `PooledEngine` constructor is the right place to pass in our pools configuration.
 
@@ -70,7 +70,7 @@ This will most likely result in a considerable amount of garbage for the collect
 
 ### Reflection and GWT
 
-`PooledEngine` uses a `ReflectionPool` to efficiently manage memory. As specified in the [Libgdx reflection API documentation](https://github.com/libgdx/libgdx/wiki/Reflection), you need to tell GWT, which classes and/or packages should be made available for reflection via the `gwt.xml` files.
+`PooledEngine` uses a `ReflectionPool` to efficiently manage memory. As specified in the [Libgdx reflection API documentation](https://libgdx.com/wiki/utils/reflection), you need to tell GWT, which classes and/or packages should be made available for reflection via the `gwt.xml` files.
 
 For a class:
 
