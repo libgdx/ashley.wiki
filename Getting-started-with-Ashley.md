@@ -39,7 +39,7 @@ Add the Maven repositories to your `build.gradle` file.
 Add the dependency to the `dependencies` element.
 ```groovy
     dependencies {
-        compile "com.badlogicgames.ashley:ashley:1.7.3"
+        implementation "com.badlogicgames.ashley:ashley:1.7.3"
     }
 ```
 
@@ -68,19 +68,19 @@ On the other hand, if you already have a Libgdx project and want to use Ashley y
 ```groovy
 	project(":core") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.7.3"
+			implementation "com.badlogicgames.ashley:ashley:1.7.3"
 		}
 	}
 
 	project(":android") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.7.3"
+			implementation "com.badlogicgames.ashley:ashley:1.7.3"
 		}
 	}
 
 	project(":html") {
 		dependencies {
-			compile "com.badlogicgames.ashley:ashley:1.7.3:sources"
+			implementation "com.badlogicgames.ashley:ashley:1.7.3:sources"
 		}
 	}
 ```
